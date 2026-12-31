@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef3f9">
-  <meta name="description" content="Encuentra el catálogo y las redes sociales oficiales de TecnoBits.">
+  <meta name="description" content="Encuentra la web, el catálogo y las redes sociales oficiales de TecnoBits.">
   <title>TecnoBits</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 :root{color-scheme:light;--fondo:#eef3f9;--tinta:#0c1b2e;--suave:#526378;--borde:#dbe4ee;--azul:#0a6cff;--cian:#14d3f5;--verde:#0f8a45}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100svh;padding:16px 14px 96px;background:var(--fondo);color:var(--tinta);font-family:Manrope,Arial,sans-serif}
+body{margin:0;min-height:100svh;padding:16px 14px 28px;background:var(--fondo);color:var(--tinta);font-family:Manrope,Arial,sans-serif}
 .pagina{width:min(100%,480px);margin:0 auto}
 .encabezado{position:relative;overflow:hidden;padding:44px 22px 38px;margin-bottom:16px;border-radius:26px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#12386b 0%,#0c1b2e 70%)}
 .encabezado::before,.encabezado::after{content:"";position:absolute;width:10px;height:10px;background:var(--cian);box-shadow:16px 0 0 -1px var(--azul),0 16px 0 -1px var(--azul),32px 16px 0 -3px var(--cian),16px 32px 0 -3px var(--azul)}
@@ -35,29 +35,30 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .titulo-enlace{font-size:15px;font-weight:700;line-height:1.25}
 .detalle-enlace{color:var(--suave);font-size:12px;line-height:1.4}
 .flecha{display:none}
-.enlace--whatsapp,.catalogo-servicios{grid-column:1/-1;grid-template-columns:48px minmax(0,1fr) 16px}
-.enlace--whatsapp .flecha,.catalogo-servicios .flecha{display:block;font-size:26px}
+.enlace--whatsapp,.enlace--destacado{grid-column:1/-1;grid-template-columns:48px minmax(0,1fr) 16px}
+.enlace--whatsapp .flecha,.enlace--destacado .flecha{display:block;font-size:26px}
 .enlace--whatsapp{padding:18px 16px;border-color:var(--verde);background:var(--verde);color:#fff}
 .enlace--whatsapp .icono{width:48px;height:48px;background:#fff;color:var(--verde)}
 .enlace--whatsapp .detalle-enlace{color:#fff}
 .enlace--whatsapp .titulo-enlace{font-size:18px}
-.enlace:not(.enlace--whatsapp,.catalogo-proximo){grid-template-columns:1fr;justify-items:start}
-.catalogo-servicios{--acento:#6947c9;border-style:dashed}
+.enlace:not(.enlace--whatsapp,.enlace--destacado){grid-template-columns:1fr;justify-items:start}
+.catalogo-servicios{--acento:#6947c9}.web-oficial{--acento:#0a6cff}
+.enlace--destacado .icono{width:48px;height:48px}
 .estado-proximo{justify-self:start;width:max-content;margin-top:4px;padding:3px 9px;border-radius:99px;background:var(--fondo);color:var(--suave);font-size:11px;font-weight:700}
 .animando{animation:toque .5s ease}
 @keyframes toque{40%{transform:scale(.97)}}
 .pie{margin-top:28px;color:var(--suave);font-size:12px;text-align:center}
-.ayuda-flotante{position:fixed;right:max(14px,calc(50% - 240px));bottom:16px;z-index:10;padding:14px 20px;border-radius:99px;background:var(--verde);color:#fff;font-size:14px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 6px 18px #0c1b2e40}
 @media (max-width:340px){.lista-enlaces{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-.creado-flotante{position:fixed;left:max(14px,calc(50% - 240px));bottom:16px;z-index:10;padding:14px 20px;border-radius:99px;background:#0866ff;color:#fff;font-size:14px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 6px 18px #0c1b2e40}
+.ayuda-final{display:block;width:min(180px,100%);margin:16px auto 0;padding:0 0 8px;border-bottom:1px solid var(--borde);color:var(--suave);font-weight:700;text-decoration:none}
+.ayuda-final:hover{color:var(--azul);border-color:var(--azul)}
 </style>
 </head>
 <body>
   <main class="pagina">
     <header class="encabezado">
       <h1><a class="titulo-whatsapp" href="https://wa.me/526861915561?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20precios%20de%20sus%20servicios.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">Tecno<span>Bits</span></a></h1>
-      <p class="lema">Encuentra el catálogo y las redes sociales oficiales de TecnoBits.</p>
+      <p class="lema">Encuentra la web, el catálogo y las redes sociales oficiales de TecnoBits.</p>
     </header>
 
     <nav class="lista-enlaces" aria-label="Enlaces de TecnoBits">
@@ -101,28 +102,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
         <span class="flecha" aria-hidden="true">›</span>
       </a>
 
-      <button class="enlace catalogo-proximo catalogo-servicios" type="button">
-        <span class="icono" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 4.5v18M8 6h8M8 10h8"/></svg>
-        </span>
-        <span class="texto-enlace"><span class="titulo-enlace">Catálogo de servicios</span><span class="detalle-enlace">Consulta nuestros precios y encuentra la opción ideal. ¡Aprovecha cuando esté disponible!</span><span class="estado-proximo">Próximamente</span></span>
+      <a class="enlace enlace--destacado web-oficial" href="https://hugocorcueras.github.io/TecnoBits-Pagina-Web/" target="_blank" rel="noopener noreferrer">
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 5 6 5 9s-2 6-5 9c-3-3-5-6-5-9s2-6 5-9Z"/></svg></span>
+        <span class="texto-enlace"><span class="titulo-enlace">Página web oficial</span><span class="detalle-enlace">Conoce TecnoBits y nuestros servicios.</span></span>
         <span class="flecha" aria-hidden="true">›</span>
-      </button>
+      </a>
+
+      <a class="enlace enlace--destacado catalogo-servicios" href="https://hugocorcueras.github.io/TecnoBits-Catalogo/" target="_blank" rel="noopener noreferrer">
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 4.5v18M8 6h8M8 10h8"/></svg></span>
+        <span class="texto-enlace"><span class="titulo-enlace">Catálogo</span><span class="detalle-enlace">Explora nuestros servicios y precios.</span></span>
+        <span class="flecha" aria-hidden="true">›</span>
+      </a>
 
     </nav>
-    <footer class="pie">TecnoBits</footer>
+    <footer class="pie">TecnoBits
+      <a class="ayuda-final" href="https://wa.me/526861915561?text=Hola%2C%20necesito%20ayuda%20y%20quiero%20dejar%20un%20comentario.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer" aria-label="Pedir ayuda y dejar un comentario por WhatsApp">Ayuda</a>
+    </footer>
   </main>
-  <a class="creado-flotante" href="https://wa.me/526861915561?text=Hola%2C%20me%20interesa%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">Creado por</a>
-  <a class="ayuda-flotante" href="https://wa.me/526861915561?text=Hola%2C%20necesito%20ayuda%20y%20quiero%20dejar%20un%20comentario.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer" aria-label="Pedir ayuda y dejar un comentario por WhatsApp">Ayuda</a>
-  <script>
-    document.querySelectorAll('.catalogo-proximo').forEach((card) => {
-      card.addEventListener('click', () => {
-        card.classList.remove('animando');
-        void card.offsetWidth;
-        card.classList.add('animando');
-        window.setTimeout(() => card.classList.remove('animando'), 680);
-      });
-    });
-  </script>
+  
 </body>
 </html>
