@@ -3,394 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#eef3f9">
   <meta name="description" content="Encuentra el catálogo y las redes sociales oficiales de TecnoBits.">
   <title>TecnoBits</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --fondo: #fff;
-      --tinta: #142638;
-      --texto-secundario: #536373;
-      --borde: #dce2e8;
-      --oro: #a97725;
-      --azul-facebook: #0866ff;
-      --rojo-youtube: #ff0033;
-      --verde-whatsapp: #18a957;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      padding: 34px 18px 22px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--fondo);
-      color: var(--tinta);
-      font-family: "Manrope", Arial, sans-serif;
-    }
-    .pagina {
-      width: min(100%, 460px);
-      margin: auto;
-    }
-    .encabezado { margin-bottom: 26px; text-align: center; }
-    .logotipo {
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 18px;
-      overflow: hidden;
-      border: 1px solid rgba(20, 38, 56, .12);
-      border-radius: 50%;
-      background: #080909;
-      box-shadow: 0 10px 28px rgba(20, 38, 56, .15);
-    }
-    .logotipo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .marca {
-      margin: 0 0 7px;
-      color: var(--oro);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0;
-      color: #08b9f5;
-      background: linear-gradient(100deg, #11d9f6 0%, #087cff 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-family: "Arial Black", "Manrope", Arial, sans-serif;
-      font-size: clamp(36px, 9vw, 52px);
-      font-style: italic;
-      font-weight: 900;
-      letter-spacing: -.07em;
-      line-height: 1.15;
-      text-shadow: 0 0 22px rgba(0, 174, 255, .24);
-    }
-    .titulo-whatsapp {
-      color: #08b9f5;
-      background: linear-gradient(100deg, #11d9f6 0%, #087cff 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .titulo-whatsapp:hover { filter: brightness(1.12); }
-    .titulo-whatsapp:focus-visible { outline: 3px solid #087cff; outline-offset: 6px; border-radius: 3px; }
-    .lema {
-      margin: 9px 0 0;
-      color: var(--texto-secundario);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .separador {
-      width: 42px;
-      height: 3px;
-      margin: 17px auto 0;
-      border-radius: 4px;
-      background: var(--oro);
-    }
-    .lista-enlaces { display: grid; gap: 12px; }
-    .enlace {
-      --acento: var(--azul-facebook);
-      min-height: 76px;
-      display: grid;
-      grid-template-columns: 48px minmax(0, 1fr) 22px;
-      align-items: center;
-      gap: 15px;
-      padding: 12px 16px;
-      border: 1px solid var(--borde);
-      border-left: 4px solid var(--acento);
-      border-radius: 13px;
-      background: #fff;
-      color: #142638;
-      text-decoration: none;
-      box-shadow: 0 5px 15px rgba(20, 38, 56, .055);
-      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-    }
-    .enlace:hover, .enlace:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--acento);
-      box-shadow: 0 10px 22px rgba(20, 38, 56, .12);
-      outline: none;
-    }
-    .enlace:focus-visible { outline: 3px solid color-mix(in srgb, var(--acento) 35%, white); outline-offset: 3px; }
-    .enlace--instagram { --acento: #c62b72; }
-    .enlace--facebook { --acento: var(--azul-facebook); }
-    .enlace--whatsapp { --acento: var(--verde-whatsapp); }
-    .enlace--youtube { --acento: var(--rojo-youtube); }
-    .enlace--tiktok { --acento: #111; }
-    .enlace--proximamente { --acento: #687582; cursor: default; }
-    .enlace--proximamente:hover {
-      transform: none;
-      border-color: var(--borde);
-      box-shadow: 0 5px 15px rgba(20, 38, 56, .055);
-    }
-    .catalogo-proximo {
-      position: relative;
-      width: 100%;
-      grid-template-columns: 48px minmax(0, 1fr) 22px;
-      overflow: hidden;
-      isolation: isolate;
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-    .catalogo-servicios { --acento: #7652d6; }
-    .catalogo-proximo::before {
-      content: "";
-      position: absolute;
-      left: 40px;
-      top: 50%;
-      z-index: 0;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--acento);
-      opacity: .12;
-      transform: translate(-50%, -50%) scale(0);
-      transition: transform .62s cubic-bezier(.2,.8,.22,1);
-      pointer-events: none;
-    }
-    .catalogo-proximo > * { position: relative; z-index: 1; }
-    .catalogo-proximo:hover::before,
-    .catalogo-proximo:focus-visible::before,
-    .catalogo-proximo.animando::before { transform: translate(-50%, -50%) scale(32); }
-    .catalogo-proximo .icono { transition: transform .25s ease; }
-    .catalogo-proximo:hover .icono,
-    .catalogo-proximo:focus-visible .icono,
-    .catalogo-proximo.animando .icono { transform: scale(1.08); }
-    .catalogo-proximo.animando { animation: toque-catalogo .68s cubic-bezier(.2,.8,.25,1); }
-    .estado-proximo { color: #687582; font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-    @keyframes toque-catalogo {
-      0%, 100% { transform: scale(1); }
-      38% { transform: scale(.975); }
-      72% { transform: scale(1.02); }
-    }
-    .icono {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--acento);
-      color: #fff;
-    }
-    .icono svg { width: 26px; height: 26px; display: block; }
-    .enlace--instagram .icono {
-      background: linear-gradient(145deg, #feda75 0%, #fa7e1e 28%, #d62976 60%, #962fbf 82%, #4f5bd5 100%);
-    }
-    .texto-enlace { min-width: 0; display: grid; gap: 3px; }
-    .titulo-enlace { font-size: 15px; font-weight: 700; line-height: 1.25; }
-    .detalle-enlace { color: #536373; font-size: 11px; line-height: 1.4; }
-    .flecha { color: var(--acento); font-size: 24px; font-weight: 500; text-align: center; }
-    .pie {
-      margin-top: 24px;
-      color: #536373;
-      font-size: 10px;
-      letter-spacing: .11em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-    .ayuda-flotante {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 10;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: var(--verde-whatsapp);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
-      text-decoration: none;
-      box-shadow: 0 5px 16px rgba(0, 0, 0, .32);
-    }
-    .ayuda-flotante:hover { filter: brightness(1.08); transform: translateY(-2px); }
-    .ayuda-flotante:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .trabajos { margin-top: 42px; scroll-margin-top: 24px; }
-    .trabajos h2 {
-      margin: 0;
-      color: #142638;
-      font-family: "Arial Black", "Manrope", Arial, sans-serif;
-      font-size: 24px;
-      letter-spacing: -.04em;
-      text-align: center;
-    }
-    .trabajos-intro {
-      margin: 8px 0 18px;
-      color: var(--texto-secundario);
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: center;
-    }
-    .trabajos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .trabajo-card {
-      --acento: #078bd8;
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      min-height: 166px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 16px;
-      overflow: hidden;
-      border: 1px solid var(--borde);
-      border-left: 4px solid var(--acento);
-      border-radius: 13px;
-      background: #fff;
-      color: #142638;
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(20, 38, 56, .055);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .trabajo-card::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      z-index: -1;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      pointer-events: none;
-    }
-    .trabajo-card:hover, .trabajo-card:focus-visible {
-      transform: translateY(-3px);
-      border-color: var(--acento);
-      box-shadow: 0 12px 25px rgba(20, 38, 56, .13);
-      outline: none;
-    }
-    .trabajo-card:focus-visible { outline: 3px solid color-mix(in srgb, var(--acento) 35%, white); outline-offset: 3px; }
-    .trabajo-card.animando { animation: toque-trabajo .72s cubic-bezier(.2,.8,.25,1); }
-    .trabajo-card.animando::after { animation: borde-trabajo .72s ease-out; }
-    .trabajo-card.animando .icono { animation: icono-trabajo .72s cubic-bezier(.2,.8,.25,1); }
-    .trabajo--catalogo { --acento: #687582; }
-    .trabajo--office { --acento: #e34b4b; }
-    .trabajo--arbol { --acento: #7159d9; }
-    .trabajo--programas { --acento: #078bd8; }
-    .trabajo-titulo { font-size: 14px; font-weight: 700; line-height: 1.3; }
-    .trabajo-estado { color: #536373; font-size: 11px; line-height: 1.4; }
-    .trabajos-flotante {
-      position: fixed;
-      left: 18px;
-      bottom: 18px;
-      z-index: 10;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: #087cff;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
-      text-decoration: none;
-      box-shadow: 0 5px 16px rgba(0, 0, 0, .25);
-      transition: transform .18s ease, filter .18s ease;
-    }
-    .trabajos-flotante:hover, .trabajos-flotante.animando { filter: brightness(1.08); transform: translateY(-2px); }
-    .trabajos-flotante:focus-visible { outline: 3px solid #087cff; outline-offset: 3px; }
-    @keyframes toque-trabajo {
-      0%, 100% { transform: scale(1); }
-      28% { transform: scale(.97) rotate(-.6deg); }
-      62% { transform: scale(1.025) rotate(.4deg); }
-    }
-    @keyframes borde-trabajo {
-      0% { border-color: transparent; box-shadow: 0 0 0 0 var(--acento); }
-      35% { border-color: var(--acento); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acento) 28%, transparent); }
-      100% { border-color: transparent; box-shadow: 0 0 0 12px transparent; }
-    }
-    @keyframes icono-trabajo {
-      0%, 100% { transform: scale(1) rotate(0); }
-      40% { transform: scale(1.16) rotate(-9deg); }
-      72% { transform: scale(.94) rotate(5deg); }
-    }
-    @media (max-width: 380px) {
-      body { padding: 26px 14px 18px; }
-      .enlace { grid-template-columns: 44px minmax(0, 1fr) 18px; gap: 11px; padding: 11px 12px; }
-      .icono { width: 42px; height: 42px; }
-      .icono svg { width: 24px; height: 24px; }
-      .titulo-enlace { font-size: 14px; }
-      .trabajos-grid { gap: 9px; }
-      .trabajo-card { min-height: 154px; padding: 12px; }
-      .trabajo-titulo { font-size: 13px; }
-      .trabajos-flotante { left: 10px; bottom: 12px; padding: 11px 13px; font-size: 12px; }
-      .ayuda-flotante { right: 10px; bottom: 12px; padding: 11px 13px; font-size: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .trabajo-card.animando, .trabajo-card.animando::after, .trabajo-card.animando .icono { animation: none !important; }
-      .catalogo-proximo.animando { animation: none !important; }
-    }
-  
-    /* Mostrar el logotipo completo, sin el marco circular negro. */
-    .logotipo {
-      width: min(100%, 320px);
-      height: auto;
-      display: block;
-      margin: 0 auto 18px;
-      overflow: visible;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    .logotipo img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: normal;
-    }
-    /* Mismo relleno expansivo que en index2. */
-    .lista-enlaces > a.enlace {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .lista-enlaces > a.enlace::before {
-      content: "";
-      position: absolute;
-      left: 40px;
-      top: 50%;
-      z-index: 0;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--acento);
-      opacity: .12;
-      transform: translate(-50%, -50%) scale(0);
-      transition: transform .62s cubic-bezier(.2,.8,.22,1);
-      pointer-events: none;
-    }
-    .lista-enlaces > a.enlace > * { position: relative; z-index: 1; }
-    .lista-enlaces > a.enlace:hover::before,
-    .lista-enlaces > a.enlace:focus-visible::before { transform: translate(-50%, -50%) scale(32); }
-    .lista-enlaces > a.enlace .icono { transition: transform .3s cubic-bezier(.2,.8,.25,1); }
-    .lista-enlaces > a.enlace:hover .icono,
-    .lista-enlaces > a.enlace:focus-visible .icono { transform: scale(1.15); }
-  </style>
+:root{color-scheme:light;--fondo:#eef3f9;--tinta:#0c1b2e;--suave:#526378;--borde:#dbe4ee;--azul:#0a6cff;--cian:#14d3f5;--verde:#0f8a45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;padding:16px 14px 96px;background:var(--fondo);color:var(--tinta);font-family:Manrope,Arial,sans-serif}
+.pagina{width:min(100%,480px);margin:0 auto}
+.encabezado{position:relative;overflow:hidden;padding:44px 22px 38px;margin-bottom:16px;border-radius:26px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#12386b 0%,#0c1b2e 70%)}
+.encabezado::before,.encabezado::after{content:"";position:absolute;width:10px;height:10px;background:var(--cian);box-shadow:16px 0 0 -1px var(--azul),0 16px 0 -1px var(--azul),32px 16px 0 -3px var(--cian),16px 32px 0 -3px var(--azul)}
+.encabezado::before{left:18px;top:18px}
+.encabezado::after{right:18px;bottom:18px;transform:rotate(180deg)}
+h1{margin:0;font-family:Sora,Manrope,sans-serif;font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.titulo-whatsapp{color:#fff;text-decoration:none}
+.titulo-whatsapp span{color:var(--cian)}
+.lema{max-width:30ch;margin:12px auto 0;color:#c3d3e8;font-size:14px;line-height:1.6}
+.lista-enlaces{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.enlace{--acento:var(--azul);position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);align-content:start;align-items:center;gap:12px;padding:14px;border:1px solid var(--borde);border-radius:18px;background:#fff;color:var(--tinta);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.enlace:hover{transform:translateY(-2px);border-color:var(--acento);box-shadow:0 10px 24px #0c1b2e1a}
+a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.enlace--instagram{--acento:#c62b72}.enlace--youtube{--acento:#e6002e}.enlace--tiktok{--acento:#111}
+.icono{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--acento);color:#fff}
+.icono svg{width:24px;height:24px}
+.enlace--instagram .icono{background:linear-gradient(145deg,#feda75,#fa7e1e 28%,#d62976 60%,#962fbf 82%,#4f5bd5)}
+.texto-enlace{display:grid;gap:3px;min-width:0}
+.titulo-enlace{font-size:15px;font-weight:700;line-height:1.25}
+.detalle-enlace{color:var(--suave);font-size:12px;line-height:1.4}
+.flecha{display:none}
+.enlace--whatsapp,.catalogo-servicios{grid-column:1/-1;grid-template-columns:48px minmax(0,1fr) 16px}
+.enlace--whatsapp .flecha,.catalogo-servicios .flecha{display:block;font-size:26px}
+.enlace--whatsapp{padding:18px 16px;border-color:var(--verde);background:var(--verde);color:#fff}
+.enlace--whatsapp .icono{width:48px;height:48px;background:#fff;color:var(--verde)}
+.enlace--whatsapp .detalle-enlace{color:#fff}
+.enlace--whatsapp .titulo-enlace{font-size:18px}
+.enlace:not(.enlace--whatsapp,.catalogo-proximo){grid-template-columns:1fr;justify-items:start}
+.catalogo-servicios{--acento:#6947c9;border-style:dashed}
+.estado-proximo{justify-self:start;width:max-content;margin-top:4px;padding:3px 9px;border-radius:99px;background:var(--fondo);color:var(--suave);font-size:11px;font-weight:700}
+.animando{animation:toque .5s ease}
+@keyframes toque{40%{transform:scale(.97)}}
+.pie{margin-top:28px;color:var(--suave);font-size:12px;text-align:center}
+.ayuda-flotante{position:fixed;right:max(14px,calc(50% - 240px));bottom:16px;z-index:10;padding:14px 20px;border-radius:99px;background:var(--verde);color:#fff;font-size:14px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 6px 18px #0c1b2e40}
+@media (max-width:340px){.lista-enlaces{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.creado-flotante{position:fixed;left:max(14px,calc(50% - 240px));bottom:16px;z-index:10;padding:14px 20px;border-radius:99px;background:#0866ff;color:#fff;font-size:14px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 6px 18px #0c1b2e40}
+</style>
 </head>
 <body>
   <main class="pagina">
     <header class="encabezado">
-      <h1><a class="titulo-whatsapp" href="https://wa.me/526861915561?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20precios%20de%20sus%20servicios.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">TecnoBits</a></h1>
+      <h1><a class="titulo-whatsapp" href="https://wa.me/526861915561?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20precios%20de%20sus%20servicios.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">Tecno<span>Bits</span></a></h1>
+      <p class="lema">Encuentra el catálogo y las redes sociales oficiales de TecnoBits.</p>
     </header>
 
     <nav class="lista-enlaces" aria-label="Enlaces de TecnoBits">
@@ -443,48 +110,9 @@
       </button>
 
     </nav>
-
-    <section class="trabajos" id="trabajos" aria-labelledby="titulo-trabajos">
-      <h2 id="titulo-trabajos">Nuestros trabajos</h2>
-      <p class="trabajos-intro">Servicios digitales que estamos preparando para ti.</p>
-      <div class="trabajos-grid">
-        <button class="trabajo-card" type="button">
-          <span class="icono trabajo-icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M8 12h8M8 15h5"/></svg>
-          </span>
-          <span class="trabajo-titulo">Página web oficial</span>
-          <span class="trabajo-estado">Próximamente</span>
-        </button>
-
-        <button class="trabajo-card trabajo--catalogo" type="button">
-          <span class="icono trabajo-icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 4.5v18M8 6h8M8 10h8"/></svg>
-          </span>
-          <span class="trabajo-titulo">Catálogo</span>
-          <span class="trabajo-estado">Próximamente</span>
-        </button>
-
-        <button class="trabajo-card trabajo--office" type="button">
-          <span class="icono trabajo-icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v8m0 0 3-3m-3 3-3-3M8 18h8"/></svg>
-          </span>
-          <span class="trabajo-titulo">Instalación de Office</span>
-          <span class="trabajo-estado">Próximamente</span>
-        </button>
-
-        <button class="trabajo-card trabajo--arbol" type="button">
-          <span class="icono trabajo-icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="5" rx="1.5"/><rect x="2" y="16.5" width="8" height="5" rx="1.5"/><rect x="14" y="16.5" width="8" height="5" rx="1.5"/><path d="M12 7.5v4m-6 0h12m-12 0v5m12-5v5"/></svg>
-          </span>
-          <span class="trabajo-titulo">Árbol de enlaces</span>
-          <span class="trabajo-estado">Próximamente</span>
-        </button>
-      </div>
-    </section>
-
     <footer class="pie">TecnoBits</footer>
   </main>
-  <a class="trabajos-flotante" href="#trabajos" aria-label="Ir a nuestros trabajos">Nuestros trabajos</a>
+  <a class="creado-flotante" href="https://wa.me/526861915561?text=Hola%2C%20me%20interesa%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">Creado por</a>
   <a class="ayuda-flotante" href="https://wa.me/526861915561?text=Hola%2C%20necesito%20ayuda%20y%20quiero%20dejar%20un%20comentario.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer" aria-label="Pedir ayuda y dejar un comentario por WhatsApp">Ayuda</a>
   <script>
     document.querySelectorAll('.catalogo-proximo').forEach((card) => {
@@ -493,26 +121,6 @@
         void card.offsetWidth;
         card.classList.add('animando');
         window.setTimeout(() => card.classList.remove('animando'), 680);
-      });
-    });
-
-    document.querySelectorAll('.trabajo-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        card.classList.remove('animando');
-        void card.offsetWidth;
-        card.classList.add('animando');
-        window.setTimeout(() => card.classList.remove('animando'), 760);
-      });
-    });
-
-    const trabajosLink = document.querySelector('.trabajos-flotante');
-    trabajosLink.addEventListener('click', (event) => {
-      event.preventDefault();
-      trabajosLink.classList.add('animando');
-      window.setTimeout(() => trabajosLink.classList.remove('animando'), 500);
-      document.querySelector('#trabajos').scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start'
       });
     });
   </script>
